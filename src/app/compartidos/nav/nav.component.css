@@ -1,0 +1,14 @@
+.app-nav{
+    width: 80px ;
+    height: 80px;
+     border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+/* Estilo cuando el ítem está activo (cuando coincide la ruta actual) */
+.nav-list li.active a {
+  color: #007BFF; /* Color azul para el activo */
+  font-weight: bold; /* Negrita */
+  border-bottom: 2px solid #007BFF; /* Línea inferior para destacar */
+ 
+}
+

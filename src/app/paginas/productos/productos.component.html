@@ -1,0 +1,25 @@
+<div class="productos-container-general">
+  <div class="titulos">
+    <h2 class="titulo-izquierda animado">PRODUCTOS ÚNICOS<br>SIN COMPARACIÓN</h2>
+    <h2 class="titulo-derecha animado">TODO LO MEJOR<br>EN TU MESA</h2>
+  </div>
+
+  <div class="productos-grid">
+    <div class="producto-card" *ngFor="let producto of Productos">
+      <img [src]="producto.imagen" [alt]="producto.nombre" class="producto-img">
+      <div class="producto-info">
+        <h3>{{ producto.nombre }}</h3>
+        <p class="precio">${{ producto.precio | number:'1.0-0' }}</p>
+        <div class="botones">
+          <button class="btn-comprar" (click)="agregar(producto)">Comprar</button>
+          <button class="btn-icono" (click)="agregarAFavoritos(producto)">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+          <button class="btn-icono" (click)="agregar(producto)">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

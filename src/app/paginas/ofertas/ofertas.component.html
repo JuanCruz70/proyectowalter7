@@ -1,0 +1,25 @@
+<div class="ofertas-container">
+  <div class="titulos">
+    <h2 class="titulo-izquierda animado">LAS MEJORES OFERTAS<br>EN UN SOLO LUGAR</h2>
+    <h2 class="titulo-derecha animado">NO TE QUEDES<br>SIN TU COMBO</h2>
+  </div>
+
+  <div class="productos-container">
+    <div class="producto-card" *ngFor="let oferta of Ofertas">
+      <img [src]="oferta.imagen" [alt]="oferta.nombre" class="producto-img">
+      <div class="producto-info">
+        <h3>{{ oferta.nombre }}</h3>
+        <p class="precio">${{ oferta.precio | number:'1.0-0' }}</p>
+        <div class="botones">
+          <button class="btn-comprar" (click)="agregar(oferta)">Comprar</button>
+          <button class="btn-icono" (click)="agregarAFavoritos(oferta)">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+          <button class="btn-icono" (click)="agregar(oferta)">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

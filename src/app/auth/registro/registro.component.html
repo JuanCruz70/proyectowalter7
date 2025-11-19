@@ -1,0 +1,34 @@
+<div class="registro-wrapper">
+  <div class="overlay"></div>
+  <div class="contenido">
+    <!-- Lado izquierdo -->
+    <div class="empresa">
+      <h1>Tragón <br>
+        Express</h1>
+    </div>
+
+    <div class="divisor"></div>
+
+    <!-- Formulario -->
+    <div class="formulario">
+      <h2>Crear Cuenta</h2>
+
+      <form [formGroup]="registroForm" (ngSubmit)="registrarse()">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" placeholder="Ingrese su Email" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Cree una contraseña</label>
+          <input id="password" type="password" formControlName="password" placeholder="Ingrese una contraseña" />
+        </div>
+
+        <button type="submit" [disabled]="registroForm.invalid">Crear cuenta</button>
+
+        <p class="error" *ngIf="error">{{ error }}</p>
+        <p class="exito" *ngIf="exito">{{ exito }}</p>
+      </form>
+    </div>
+  </div>
+</div>

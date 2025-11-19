@@ -1,0 +1,156 @@
+.ofertas-container {
+  background: linear-gradient(180deg, #f10000, #8d0000);
+  padding: 40px;
+  text-align: center;
+  color: white;
+}
+
+/* ======== TÍTULOS ======== */
+.titulos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  animation: fadeIn 1s ease-out;
+}
+
+.titulo-izquierda,
+.titulo-derecha {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #FFD700;
+  text-shadow: 2px 2px 10px rgba(255, 215, 0, 0.3);
+  transition: all 0.3s ease;
+  cursor: default;
+  animation: slideIn 1.2s ease forwards;
+}
+
+.titulo-izquierda {
+  text-align: left;
+  animation-delay: 0.2s;
+}
+
+.titulo-derecha {
+  text-align: right;
+  animation-delay: 0.4s;
+}
+
+/* Efecto hover brillante */
+.titulo-izquierda:hover,
+.titulo-derecha:hover {
+  color: #fff700;
+  text-shadow: 0 0 15px #ffe100, 0 0 30px #ffcc00, 0 0 45px #ffd700;
+  transform: scale(1.05);
+}
+
+/* ======== ANIMACIONES ======== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ======== TARJETAS DE PRODUCTO ======== */
+.productos-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+.producto-card {
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  width: 250px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.producto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.producto-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.producto-info {
+  padding: 15px;
+}
+
+.producto-info h3 {
+  font-size: 1rem;
+  color: #000;
+  margin-bottom: 8px;
+}
+
+.precio {
+  color: #000;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* ======== BOTONES ======== */
+.botones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-comprar {
+  background-color: #e0e0e0;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+   margin-left:60px;
+}
+
+.btn-comprar:hover {
+  background-color: #bdbdbd;
+}
+
+.btn-icono {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #444;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.btn-icono:hover {
+  transform: scale(1.2);
+  color: #000;
+}
+
+/* ======== RESPONSIVO ======== */
+@media (max-width: 768px) {
+  .titulos {
+    flex-direction: column;
+    text-align: center;
+  }
+  .titulo-izquierda,
+  .titulo-derecha {
+    text-align: center;
+    font-size: 1.6rem;
+  }
+}

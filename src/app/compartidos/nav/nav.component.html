@@ -1,0 +1,70 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #ff0000;">
+  <div class="container-fluid">
+
+    <!-- Botón responsive -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Contenido del navbar -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Enlaces principales -->
+      <ul class="navbar-nav mx-auto fw-bold">
+        <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+          <a class="nav-link text-white" [routerLink]="['/inicio']">INICIO</a>
+        </li>
+        <li routerLinkActive="active" class="nav-item">
+          <a class="nav-link text-white" [routerLink]="['/productos']">PRODUCTOS</a>
+        </li>
+        <li routerLinkActive="active" class="nav-item">
+          <a class="nav-link text-white" [routerLink]="['/ofertas']">OFERTAS</a>
+        </li>
+        <li routerLinkActive="active" class="nav-item">
+          <a class="nav-link text-white" [routerLink]="['/novedades']">NOVEDADES</a>
+        </li>
+        <li routerLinkActive="active" class="nav-item">
+          <a class="nav-link text-white" [routerLink]="['/contacto']">CONTACTO</a>
+        </li>
+        <li routerLinkActive="active" class="nav-item">
+          <a class="nav-link text-white" [routerLink]="['/quienes-somos']">NOSOTROS</a>
+        </li>
+      </ul>
+
+      <!-- Buscador + idioma -->
+      <form class="d-flex align-items-center me-3">
+        <input class="form-control me-2 rounded-pill" type="search" placeholder="Buscar..." aria-label="Buscar">
+        <select class="form-select form-select-sm rounded-pill" style="width: 100px;">
+          <option selected>Idioma</option>
+          <option value="es">Español</option>
+          <option value="en">English</option>
+        </select>
+      </form>
+
+      <!-- Sección derecha -->
+      <ul class="navbar-nav d-flex align-items-center">
+        <!-- Iniciar sesión -->
+        <li class="nav-item">
+          <a class="nav-link text-white" [routerLink]="['/iniciarSesion']">Iniciar Sesión</a>
+        </li>
+
+        <!-- Carrito -->
+        <li class="nav-item position-relative ms-2">
+          <a class="nav-link text-white" [routerLink]="['/carrito']">
+            <i class="bi bi-cart-fill fs-5"></i>
+            <span class="badge bg-dark position-absolute top-0 start-100 translate-middle"
+              *ngIf="cantidadProductos > 0">{{ cantidadProductos }}</span>
+          </a>
+        </li>
+
+        <!-- Favoritos -->
+        <li class="nav-item ms-2">
+          <a class="nav-link text-white" [routerLink]="['/favoritos']">
+            <i class="bi bi-heart-fill fs-5"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
